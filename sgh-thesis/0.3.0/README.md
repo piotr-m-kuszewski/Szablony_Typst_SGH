@@ -5,7 +5,8 @@ requirements of the SGH Warsaw School of Economics (Szkoła Główna Handlowa
 w Warszawie). The template is bilingual — it supports Polish and English.
 
 The template sets A4 pages with 2.5 cm margins, 12 pt justified text with 1.5 line
-spacing, page numbers, and the title page followed by a blank second page.
+spacing, page numbers, and the title page followed by a blank second page. Displayed
+equations are numbered only if they have a label.
 
 The default font is New Computer Modern, which ships with every Typst installation,
 so no additional configuration is required. The SGH regulations name Times New Roman;

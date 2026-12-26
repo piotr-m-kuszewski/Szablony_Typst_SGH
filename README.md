@@ -6,7 +6,7 @@ W tym repozytorium znajdują się szablony dokumentów w formacie Typst przydatn
 
 Szablon pracy dyplomowej znajduje się w katalogu `sgh-thesis` w tym repozytorium. Szablon pracy dyplomowej jest dwujęzyczny, a w katalogu znajduje się dodatkowa instrukcja wyjaśniająca szczegółowo, jak można korzystać z tego szablonu. Standardowym fontem wykorzystywanym do składu prac dyplomowych jest New Computer Modern, który jest domyślnie zawarty w każdej instalacji Typst. Aby korzystać z tego szablonu, wystarczy zainstalować Typst na swoim komputerze i można z niego natychmiast korzystać bez żadnych dodatkowych czynności konfiguracyjnych.
 
-Szablon ustawia format A4, marginesy 2,5 cm, justowany tekst 12 pkt z interlinią 1,5 wiersza, numerację stron oraz stronę tytułową i pustą drugą stronę. W pracy zespołowej na drugiej stronie musi być spis autorów z napisanymi przez nich rozdziałami. Wstawia go parametr `second-page` procedury `sgh`.
+Szablon ustawia format A4, marginesy 2,5 cm, justowany tekst 12 pkt z interlinią 1,5 wiersza, numerację stron oraz stronę tytułową i pustą drugą stronę. Numer dostają tylko te wzory w osobnej linii, które mają etykietę. W pracy zespołowej na drugiej stronie musi być spis autorów z napisanymi przez nich rozdziałami. Wstawia go parametr `second-page` procedury `sgh`.
 
 Od regulaminu studiów różni się font: regulamin wskazuje Times New Roman, a szablon używa New Computer Modern. Jeśli promotor wymaga fontu z regulaminu, wystarczy po poleceniu `#show: sgh.with(...)` dodać `#set text(font: "Times New Roman")`.
 

@@ -144,6 +144,16 @@ To samo dotyczy tabel:
 Tabela @tab:wyniki przedstawia szczegółowe wyniki badania.
 ```
 
+Wzór w osobnej linii dostaje numer tylko wtedy, gdy ma etykietę:
+
+```typst
+$ y = a + b x $ <eq:model>
+
+Zależność opisuje równanie @eq:model.
+```
+
+Wzór bez etykiety nie ma numeru i nie wpływa na numery pozostałych wzorów. Odwołanie do wzoru zwraca numer w nawiasach, np. "(1)".
+
 W szablonie odwołania są skonfigurowane tak, że zwracają tylko numer elementu (np. "1", "2"), bez dodatkowego tekstu. Autor musi sam zadbać  o odpowiednią odmianę i nazwanie elementu w tekście (np. `na Rysunku @fig:sprzedaz`, `w Tabeli @tab:wyniki`).
 
 = Cytowania i bibliografia

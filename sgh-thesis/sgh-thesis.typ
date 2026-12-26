@@ -636,6 +636,16 @@
     it
   }
   
+  // Numer dostaje tylko wzór z etykietą. Wzór bez etykiety cofa licznik, żeby numery były kolejne.
+  show math.equation: it => {
+    if it.block and it.numbering != none and not it.has("label") {
+      counter(math.equation).update(n => n - 1)
+      math.equation(block: true, numbering: none, alt: it.alt, it.body)
+    } else {
+      it
+    }
+  }
+
   set ref(supplement: none)
   show ref: it => {
   let el = it.element
