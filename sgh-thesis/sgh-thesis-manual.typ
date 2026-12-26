@@ -163,12 +163,12 @@ Przykładowa zawartość pliku `źródła.bib`:
 ```
 Cytowania źródeł w tekście tworzy się za pomocą makra `@klucz`, gdzie `klucz` to identyfikator źródła zdefiniowany w pliku BibTeX. W zależności od wybranego stylu cytu bibliograficznego, dostępne są różne warianty odwołań.
 
-Standardowa konfiguracja szablonu pracy dyplomowej wykorzystuje harwardzki styl cytowania. W stylu harwardzkim dostępne są trzy podstawowe warianty cytowania:
+Standardowa konfiguracja szablonu pracy dyplomowej wykorzystuje harwardzki styl cytowania. W stylu harwardzkim dostępne są cztery podstawowe warianty cytowania:
 
 - *Cytowanie*: `@Smith2020` → (Smith, 2020)
-- *Samo nazwisko autora*: `#cite(key: <Smith2020>, form: "author")` → Smith
-- *Autor i rok*: `#cite(key: <Smith2020>, form: "prose")` → Smith (2020)
-- *Tylko rok*: `#cite(key: <Smith2020>, form: "year")` → 2020
+- *Samo nazwisko autora*: `#cite(<Smith2020>, form: "author")` → Smith
+- *Autor i rok*: `#cite(<Smith2020>, form: "prose")` → Smith (2020)
+- *Tylko rok*: `#cite(<Smith2020>, form: "year")` → 2020
 
 == Generowanie spisu bibliografii
 
@@ -193,14 +193,14 @@ Dla bardziej złożonych wymagań bibliograficznych dostępne są pakiety `alexa
 
 == Pewne szczególne znaki w polskich tekstach
 
-W tekstach w języku polskim niektóre znaki mają inną postać niż w tekstach w języku angielskim. W szczególności dotyczy to stosowania apostrofów, przecinków w notacji dziesiętej i tak zwanych kresek (myślnik, łącznik, etc.).
+W tekstach w języku polskim niektóre znaki mają inną postać niż w tekstach w języku angielskim. W szczególności dotyczy to cudzysłowów, przecinków w notacji dziesiętnej i tak zwanych kresek (łącznik, półpauza, pauza).
 
-Aby uzykać właściwe polskie apostrofy drukarskie ("...") wystarczy w kodzie Typst użyć normalnych apostrofów, to znaczy wpisać `"..."`. Jeśli język dokumentu jest ustawiony na `pl`, to tak wpisane apostrofy zostaną automatycznie przekształcone na poprawną parę polskich apostrofów drukarskich.
+Aby uzyskać polski cudzysłów drukarski ("..."), wystarczy w kodzie Typst użyć zwykłego cudzysłowu z klawiatury, to znaczy wpisać `"..."`. Jeśli język dokumentu jest ustawiony na `pl`, Typst automatycznie zamieni go na parę polskich cudzysłowów.
 
-Szablon pracy dyplomowej jest skonfigurowany tak by w formułach matematycznych odmiennie traktować przecinki, po których jest spacja i te bez spacji. W pierwszym przypadku dostaniemy znaki, które nie będą oddzielone cienką spacją, a w drugim przypadku ta spacja się pojawi. To znaczy, że jeśli napiszemy `$0,5$` ($0,5$), to dostaniemy poprawnie sformatowaną liczbę. Jeśli jednak chcemy użyć przecinka do rozdzielenia parametrów funkcji to musimy napisać `$f(x, y)$` ($f(x, y)$). Polska notacja ułamków dzisiętnych koliduje z notacją Typst stosowaną do wprowadzania macierzy. Musimy napisać
+Szablon pracy dyplomowej jest skonfigurowany tak, by w formułach matematycznych odmiennie traktować przecinki bez spacji i przecinki, po których jest spacja. Przecinek bez spacji jest znakiem dziesiętnym i nie ma po nim odstępu: `$0,5$` daje $0,5$. Przecinek ze spacją rozdziela elementy, na przykład parametry funkcji, i ma po sobie cienką spację: `$f(x, y)$` daje $f(x, y)$. Polska notacja ułamków dziesiętnych koliduje z notacją Typst stosowaną do wprowadzania macierzy. Musimy napisać
 `$mat(1\,2, 2\,3; 3\,4, 4\,5)$`, żeby uzyskać macierz $mat(1\,2, 2\,3; 3\,4, 4\,5)$.
 
-W języku polskim wyróżniamy trzy kreski: łącznik (-), półpauzę (–) i pauzę (—). Najczęściej mylone są półpauza i pauza. *Myślnik (pauza, —):* Stosowany do wprowadzania wypowiedzi dialogowych, wtrąceń, wyraźnego oddzielenia części zdania. W polskim typowo używa się pauzy (—) w dialogach i jako znak przerywnikowy. *Półpauza (–):* Używana do zakresów liczbowych (np. 1990–2000), jako zamiennik słowa "do", w wyliczeniach, czasem jako znak minus w matematyce. W polskim nie stosuje się półpauzy jako znaku przerywnikowego w zdaniu (w przeciwieństwie do angielskiego). *Łącznik (-):* Służy do łączenia wyrazów, np. "biało-czerwony".
+W języku polskim używamy trzech kresek. *Łącznik (-)* łączy człony wyrazu, na przykład "biało-czerwony". *Półpauza (–)* służy do zapisu zakresów, bez spacji (1990–2000), oraz jako myślnik, ze spacjami po obu stronach. *Pauza (—)* to również poprawny myślnik, stosowany głównie w dialogach i w składzie książek. W pracy dyplomowej zalecana jest półpauza. Wybrany myślnik trzeba stosować konsekwentnie w całej pracy. Znak minus zapisujemy w trybie matematycznym: `$-5$` daje $-5$.
 
 === Jak wpisać "kreski" na klawiaturze
 - Typst i LaTeX pozwalają wpisać te znaki korzystając z wielokrotności znaku `-`. Dla półpauzy stosujemy `--` a dla pauzy `---`.
