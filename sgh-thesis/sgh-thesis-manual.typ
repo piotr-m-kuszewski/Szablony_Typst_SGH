@@ -102,6 +102,20 @@ Jeśli chcemy utworzyć nagłówek bez numeracji (np. dla załączników), może
 #heading("Załącznik A", numbering: none)
 ```
 
+= Układ strony
+
+Szablon ustawia marginesy 2,5 cm, interlinię 1,5 wiersza i numerację stron. Nagłówki, tabele, rysunki, ich podpisy i bloki kodu mają pojedynczą interlinię. Po stronie tytułowej szablon wstawia pustą drugą stronę. W pracy zespołowej trzeba na niej umieścić spis autorów z napisanymi przez nich rozdziałami:
+
+```typst
+#show: sgh.with(
+  // pozostałe parametry
+  second-page: [
+    Rozdziały 1 i 2: Ijon Tichy \
+    Rozdział 3: Pilot Pirx
+  ],
+)
+```
+
 = Rysunki i tabele
 
 Rysunki i tabele powinny być wstawiane do pracy przy wykorzystaniu makr `#sgh-figure(...)` i `#sgh-table(...)`. Dzięki temu spisy tabel i rysunków będą zawierały poprawne listy obu typów elementów. Czasami możemy chcieć wstawić tabelę jako plik graficzny wygenerowany w innym pakiecie oprogramowania. Makro `#sgh-table()` umożliwia taką operację, poprawnie umieszczając tak wstawioną zawartość, na liście tabel. Warto wiedzieć, że nie będzie się tak działo, jeśli wykorzystamy proste makro `#figure (...)` gdzie jako zawartość wstawimy rysunek.

@@ -475,6 +475,8 @@
   year: "2026",
   /// Język, w jakim jest pisana praca. W tym momencie obsługiwane są wyłącznie języki polski i angielski. Domyślnym językiem jest polski, ale ustawienie jakiegokolwiek innego języka przestawia szablon na język angielski. -> "pl" | "en"
   language: "pl",
+  /// Treść drugiej strony, czyli odwrotu strony tytułowej. Domyślnie strona jest pusta. W pracy zespołowej należy na niej umieścić spis autorów ze wskazaniem napisanych przez nich rozdziałów. -> none | content
+  second-page: none,
   /// Widoczność komentarzy promotora wstawionych procedurą `sgh-comment`. Gdy `true`, strona jest poszerzona do 280 mm, a komentarze pojawiają się na prawym marginesie (wersja robocza). Gdy `false`, komentarze nie zostawiają w dokumencie żadnego śladu (wersja ostateczna). Wartość można nadpisać bez edycji pliku: `typst compile --input advisor-comments=true praca.typ`. -> bool
   advisor-comments: false,
   body
@@ -494,7 +496,7 @@
     foreground: context _render-comments(),
   ) if on
   show figure: set place(clearance: 1em)
-  show figure: set block(below: 0.75em)
+  show figure: set block(below: 1.55em)
 
   set par(first-line-indent: 0pt)
   set text(
@@ -573,6 +575,9 @@
 
   align(center)[Warszawa #year]
 
+  // Druga strona, bez numeru
+  pagebreak()
+  second-page
   pagebreak()
 
   set page(numbering: "1")
@@ -580,7 +585,14 @@
   set math.equation(numbering: "(1)")
   set figure(numbering: "1")
 
-  set par(first-line-indent: 0pt, justify: true)
+  // Interlinia 1,5 wiersza; większy odstęp między akapitami, bo nie mają wcięć
+  set par(first-line-indent: 0pt, justify: true, leading: 1em, spacing: 1.55em)
+  // Nagłówki, tabele, rysunki i kod zachowują pojedynczą interlinię
+  // (twierdzenia z pakietów takich jak theorion też są typu figure, ale to tekst pracy)
+  show selector.or(
+    heading, table, raw.where(block: true),
+    ..("rysunek", "tabela", image, table).map(k => figure.where(kind: k)),
+  ): set par(leading: 0.65em, spacing: 1.2em)
 
   show heading.where(level: 1): it => {    
     if it.outlined and it.numbering != none {
